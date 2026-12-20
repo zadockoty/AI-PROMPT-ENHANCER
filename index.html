@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptForge – Free AI Prompt Enhancer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+
+  <header class="border-b border-slate-700/50">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center">
+          <i class="fas fa-magic text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold">PromptForge</h1>
+          <p class="text-xs text-slate-400">Free AI Prompt Enhancer</p>
+        </div>
+      </div>
+      <div class="text-sm text-slate-400">100% Free • No Login</div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold mb-3">Turn weak prompts into powerful ones</h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">
+        Paste any basic prompt below and get an enhanced version that gets better results from ChatGPT, Claude, Grok, Gemini and others.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-6">
+        <label class="block text-sm font-medium text-slate-300 mb-2">Your Original Prompt</label>
+        <textarea id="originalPrompt" rows="8"
+          class="w-full bg-slate-900 border border-slate-600 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+          placeholder="Example: Write a marketing email for my new productivity app"></textarea>
+
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-slate-300 mb-2">Enhancement Style</label>
+          <select id="style" class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="balanced">Balanced (Recommended)</option>
+            <option value="detailed">Very Detailed & Structured</option>
+            <option value="creative">Creative & Expressive</option>
+            <option value="technical">Technical & Precise</option>
+            <option value="short">Short & Punchy</option>
+          </select>
+        </div>
+
+        <button onclick="enhancePrompt()"
+          class="mt-5 w-full bg-indigo-600 hover:bg-indigo-500 transition-colors py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+          <i class="fas fa-wand-magic-sparkles"></i> Enhance Prompt
+        </button>
+      </div>
+
+      <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 relative">
+        <div class="flex items-center justify-between mb-2">
+          <label class="block text-sm font-medium text-slate-300">Enhanced Prompt</label>
+          <button onclick="copyResult()"
+            class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+        <div id="result" class="w-full h-64 bg-slate-900 border border-slate-600 rounded-xl p-4 text-sm overflow-y-auto text-slate-300">
+          Your improved prompt will appear here...
+        </div>
+        <p class="text-xs text-slate-500 mt-3">Tip: Always review and tweak the result before using it.</p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-3 gap-6 text-center">
+      <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-6">
+        <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-user-tie text-xl"></i>
+        </div>
+        <h3 class="font-semibold mb-2">Adds Expert Role</h3>
+        <p class="text-sm text-slate-400">Gives the AI a clear professional identity for better answers.</p>
+      </div>
+      <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-6">
+        <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-list-ol text-xl"></i>
+        </div>
+        <h3 class="font-semibold mb-2">Forces Structure</h3>
+        <p class="text-sm text-slate-400">Uses step-by-step thinking and clear output format.</p>
+      </div>
+      <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-6">
+        <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-bullseye text-xl"></i>
+        </div>
+        <h3 class="font-semibold mb-2">Adds Constraints</h3>
+        <p class="text-sm text-slate-400">Makes the response more focused and useful.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-700/50 mt-16">
+    <div class="max-w-5xl mx-auto px-4 py-8 text-center text-sm text-slate-500">
+      <p>PromptForge • Free forever • Built with zero budget</p>
+      <p class="mt-1">You can host this yourself on GitHub Pages, Netlify or Vercel for free</p>
+    </div>
+  </footer>
+
+  <script>
+    function enhancePrompt() {
+      const original = document.getElementById('originalPrompt').value.trim();
+      const style = document.getElementById('style').value;
+      const resultBox = document.getElementById('result');
+
+      if (!original) {
+        resultBox.innerHTML = '<span class="text-red-400">Please enter a prompt first.</span>';
+        return;
+      }
+
+      let enhanced = "";
+      const role = "You are an expert professional with deep knowledge in the relevant field.";
+      const thinking = "Think step by step before answering.";
+      const format = "Structure your response clearly with headings and bullet points where helpful.";
+
+      if (style === "balanced") {
+        enhanced = `${role}
+
+${thinking}
+
+Task: ${original}
+
+Requirements:
+- Be clear, practical and actionable
+- Avoid unnecessary fluff
+- ${format}
+- If relevant, include examples`;
+      } else if (style === "detailed") {
+        enhanced = `${role}
+
+Before answering, carefully analyze the request and break it down into parts.
+
+Task: ${original}
+
+Please follow this structure:
+1. Quick understanding of the goal
+2. Detailed step-by-step solution
+3. Key tips or best practices
+4. Potential mistakes to avoid
+5. Final polished output
+
+Be thorough and precise.`;
+      } else if (style === "creative") {
+        enhanced = `You are a highly creative and insightful expert.
+
+Task: ${original}
+
+Approach this with originality and depth. 
+- Use vivid language where appropriate
+- Offer unique angles or unexpected ideas
+- Make it engaging and memorable
+- Still keep it useful and clear`;
+      } else if (style === "technical") {
+        enhanced = `You are a senior technical expert.
+
+Task: ${original}
+
+Respond with high precision:
+- Use correct terminology
+- Be concise but complete
+- Include technical details when relevant
+- Structure the answer logically
+- Highlight assumptions if any`;
+      } else if (style === "short") {
+        enhanced = `You are a concise expert.
+
+Task: ${original}
+
+Give a clear, direct and high-quality answer.
+Keep it short, useful and well-structured.
+No unnecessary introductions.`;
+      }
+
+      resultBox.innerText = enhanced;
+    }
+
+    function copyResult() {
+      const text = document.getElementById('result').innerText;
+      if (text.includes("will appear here") || text.includes("Please enter")) {
+        alert("Nothing to copy yet!");
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Enhanced prompt copied!");
+      });
+    }
+
+    document.getElementById('originalPrompt').addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.key === 'Enter') {
+        enhancePrompt();
+      }
+    });
+  </script>
+</body>
+</html>
